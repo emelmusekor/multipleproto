@@ -3,14 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>수학 문제 풀기</title>
-    <link rel="stylesheet" href="style.css">
+    <title>구구단 풀기</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234169E1'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css?v=2">
+    <meta name="description" content="단을 골라 구구단을 풀고, 틀린 문제를 다시 풀어 보는 곳입니다.">
+    <meta property="og:title" content="구구단 풀기">
+    <meta property="og:description" content="단을 골라 풀고 틀린 문제를 다시 풉니다.">
+    <meta property="og:image" content="https://emelmusekor.github.io/shots/multipleproto.webp">
+    <meta property="og:url" content="https://emelmusekor.github.io/multipleproto/">
 </head>
 <body>
-    <div class="container">
-        <h1>수학 문제 풀기</h1>
-        <button id="start-button">문제 진단 시작</button>
-    </div>
-    <script src="main.js"></script>
+    <main class="phone-container">
+        <h1 class="header">구구단 풀기</h1>
+        <p>풀고 싶은 단을 고르세요.</p>
+        <nav class="dans">
+            <a class="btn dan" href="step1.html?dan=2">2단</a>
+            <a class="btn dan" href="step1.html?dan=3">3단</a>
+            <a class="btn dan" href="step1.html?dan=4">4단</a>
+            <a class="btn dan" href="step1.html?dan=5">5단</a>
+            <a class="btn dan" href="step1.html?dan=6">6단</a>
+            <a class="btn dan" href="step1.html?dan=7">7단</a>
+            <a class="btn dan" href="step1.html?dan=8">8단</a>
+            <a class="btn dan" href="step1.html?dan=9">9단</a>
+            <a class="btn dan all" href="step1.html?dan=all">섞어서 20문제</a>
+        </nav>
+    </main>
 </body>
 </html>

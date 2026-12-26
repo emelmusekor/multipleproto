@@ -1,51 +1,17 @@
-const questions = [
-    { question: '6 × 7 =', answer: 42 },
-    { question: '6 × 4 =', answer: 24 },
-    { question: '6 × 7 =', answer: 42 },
-    { question: '6 × 5 =', answer: 30 },
-    { question: '6 × 1 =', answer: 06 },
-    { question: '6 × 7 =', answer: 42 },
-    { question: '6 × 6 =', answer: 36 },
-    { question: '5 × 4 =', answer: 20 },
-    { question: '6 × 2 =', answer: 12 },
-    { question: '6 × 7 =', answer: 42 },
-    { question: '5 × 6 =', answer: 30 },
-    { question: '5 × 7 =', answer: 35 },
-    { question: '5 × 8 =', answer: 40 },
-    { question: '6 × 3 =', answer: 18 },
-    { question: '6 × 7 =', answer: 42 },
-    { question: '5 × 9 =', answer: 45 },
-    { question: '4 × 9 =', answer: 36 },
-    { question: '5 × 2 =', answer: 10 },
-    { question: '6 × 7 =', answer: 42 },
-    { question: '4 × 3 =', answer: 12 },
-];
+const dan = Number(new URLSearchParams(location.search).get('dan'));
+const pick = dan >= 2 && dan <= 9;
+const table = [];
+for (let a = pick ? dan : 2; a <= (pick ? dan : 9); a++) {
+    for (let b = 1; b <= 9; b++) table.push({ question: `${a} × ${b} =`, answer: a * b });
+}
+const questions = shuffle(table).slice(0, pick ? 9 : 20);
 
-let wrongAnswers = [];
-let startTime = Date.now();
-
-const questionsContainer = document.getElementById('questions-container');
-
-questions.forEach((q, index) => {
-    const questionDiv = document.createElement('div');
-    questionDiv.innerHTML = `
-        <label>${q.question} <input type="number" class="answer" data-index="${index}"></label>
-    `;
-    questionsContainer.appendChild(questionDiv);
-});
-
-document.getElementById('next-button').addEventListener('click', () => {
-    const answers = document.querySelectorAll('.answer');
-    answers.forEach((input, index) => {
-        if (parseInt(input.value) !== questions[index].answer) {
-            wrongAnswers.push(questions[index]);
-        }
-    });
-
-    const timeTaken = Math.round((Date.now() - startTime) / 1000);
-    document.getElementById('stats').innerText = `틀린 문제 개수: ${wrongAnswers.length}, 소요 시간: ${timeTaken}초`;
-
-    // STEP2로 이동
-    localStorage.setItem('wrongAnswers', JSON.stringify(wrongAnswers));
-    window.location.href = 'step2.html';
+makeQuiz(questions, (wrong, seconds) => {
+    localStorage.setItem('wrongAnswers', JSON.stringify(wrong));
+    document.getElementById('stats').textContent =
+        `${questions.length}문제 중 ${questions.length - wrong.length}문제를 맞혔습니다. 걸린 시간 ${seconds}초`;
+    document.getElementById('after').innerHTML = (wrong.length
+        ? '<a class="btn" href="step2.html">틀린 문제 다시 풀기</a>'
+        : '<p class="cheer">모두 맞혔습니다!</p>') +
+        `<a class="btn" href="step1.html?dan=${pick ? dan : 'all'}">새 문제 풀기</a>`;
 });
