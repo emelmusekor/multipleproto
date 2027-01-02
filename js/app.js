@@ -100,7 +100,7 @@
   const openSheet = (html) => { if (veil.hidden) enter(shut); sheet(html); };
 
   /* ---------- 집 ---------- */
-  let view = 'home', was = {}, shown = {}, timers = [], only = 0;
+  let view = 'home', was = {}, shown = {}, timers = [], only = 0, told = null;
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
   const calmDown = () => { timers.forEach(clearTimeout); timers = []; };
   function winIn(k) {
@@ -162,8 +162,17 @@
       shown[k] = stx(h, k); redraw(k); const t = C.twin(k); if (t && t !== k) redraw(t);
       const el = $(`[data-c="${k}"]`, app); if (el) el.classList.add('pop'); board(); if (i === flips.length - 1) roofTop();
     }, calm ? 0 : 420 + i * 130));
+    if (told) tell(flips.filter((k) => !LIT.includes(cls(was[k])) && LIT.includes(cls(stx(h, k)))).length, flips.length);
     was = {};
     if (!calm) later(peek, 900);
+  }
+  // 다 풀고 돌아오면 지붕 간판이 잠깐 결과로 바뀐다
+  const LIT = ['good', 'slow'];
+  function tell(lit, flips) {
+    const { name, n, ok } = told, roof = $('.roof', app), once = n === 1 ? (ok ? '한 번에 맞혔어요.' : '') : ok === n ? `${n}문제를 모두 한 번에 맞혔어요.` : ok ? `${n}문제 중 ${ok}문제를 한 번에 맞혔어요.` : '';
+    told = null; roof.classList.add('told');
+    roof.insertAdjacentHTML('beforeend', `<div class="note" role="status"><b>${name} 다 풀었어요.</b>${once ? `<i>${once}</i> ` : ''}${lit ? `<i>새로 켜진 창문 ${lit}개</i>` : ''}</div>`);
+    later(() => { roof.classList.remove('told'); $('.note', roof).remove(); }, 2400 + flips * 130);
   }
   // 불 꺼진 창에서 가끔 누가 내다본다
   function peek() {
@@ -269,7 +278,7 @@
     const g = $('.pin.old', app); if (g) g.style.left = C.ghostAt(P.old.split, sec) / P.old.split.length * 100 + '%';
   }
   function finish() {
-    if (P.mode !== 'run') return back();
+    if (P.mode !== 'run') { told = { name: P.name || { dan: P.a + '단을', weak: '약한 것을', review: '전에 외운 것을' }[P.mode], n: P.S.goal.length, ok: P.S.firstRight }; return back(); }
     clearInterval(P.tick); const sec = P.split[P.split.length - 1], h = H(), missed = P.S.wrong.slice(), range = P.range;
     const r = C.saveRun(h, range, sec, P.split, missed); h.range = range; save();
     const first = P.S.total - P.S.log.filter((x) => !x.good && x.kind === 'new').length; P = null; view = 'end'; swap(home);
@@ -286,7 +295,7 @@
   const known = () => C.shuffle(C.ALL.filter((k) => C.state(H(), k) === 'good')).slice(0, 12);
   const goDan = (a) => start('dan', { a, list: C.planDan(H(), a) });
   const goWeak = () => { const p = C.planWeak(H()); start('weak', { ...p, filler: known() }); };
-  const goList = (ks) => { const need = {}; ks.forEach((k) => { need[k] = C.state(H(), k) === 'miss' ? Math.max(1, 2 - C.streak(C.cell(H(), k).h)) : 1; }); start('weak', { list: C.shuffle(ks), need, filler: known() }); };
+  const goList = (ks) => { const need = {}; ks.forEach((k) => { need[k] = C.state(H(), k) === 'miss' ? Math.max(1, 2 - C.streak(C.cell(H(), k).h)) : 1; }); start('weak', { name: '틀린 것을', list: C.shuffle(ks), need, filler: known() }); };
   const goRun = (range) => start('run', { range, list: C.planRun(range) });
 
   /* ---------- 도전할 단 고르기 ---------- */
