@@ -1,0 +1,10 @@
+이 폴더의 글꼴은 아래 글꼴에서 이 사이트에 쓰는 글자만 골라 담은 것입니다. 모두 SIL Open Font License 1.1 을 따릅니다.
+These are subsets of the fonts below, distributed under the SIL Open Font License, Version 1.1.
+
+num.woff2: Bagel Fat One Regular
+  Copyright 2022 The Bagel Fat Project Authors (https://github.com/JAMO-TYPEFACE/BagelFat)
+  https://scripts.sil.org/OFL
+
+sign.woff2: Jua Regular
+  Copyright 2018 The BM JUA Project Authors
+  http://scripts.sil.org/OFL

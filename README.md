@@ -1,27 +1,49 @@
-# HTML, CSS, JS (Auto Refresh)
+# 구구단 9층집
 
-This template is a starter for building a website with HTML, CSS and JS, powered by [Vite](https://vitejs.dev/). HTML provides the basic structure, CSS controls formatting, and JavaScript controls the behavior of different elements.
+2~3학년이 태블릿에서 구구단을 외우는 웹앱입니다. https://emelmusekor.github.io/multipleproto/
 
-Hit run to see this project in action. It will auto-refresh as you edit the HTML, CSS and JS files.
+2층은 2단, 9층은 9단이고 창문은 곱하는 수 1~9입니다. 외운 문제의 창문에는 불이 켜지고 동물이 들어옵니다.
 
-## Disable Auto Refresh
+## 창문
 
-If you find the auto refresh getting in your way, go to [vite.config.js](./vite.config.js) and update it set `hmr` to false to disable hot module reloading (HMR). The full config will look like this:
+| 창문 | 뜻 |
+|---|---|
+| 어두운 창 | 아직 풀지 않았습니다. 7×8을 외웠으면 8×7 창에 답이 흐리게 보입니다. |
+| 노란 창과 동물 | 5초 안에 맞혔습니다. 7×1처럼 쉬운 문제도 오래 걸리는 학생은 8초까지 늘려 줍니다. |
+| 줄무늬 커튼 | 맞혔지만 시간이 더 걸렸습니다. |
+| 자물쇠 | 틀렸습니다. 이어서 두 번 맞히면 열립니다. |
 
-```js
-export default defineConfig({
-  plugins: [],
-  server: {
-    host: '0.0.0.0',
-    hmr: false, // Change this line to `false` disable auto-refreshing.
-  }
-})
-```
+창문을 누르면 그 문제의 그림이 크게 나오고, 한 마리를 더하거나 빼거나 7×8을 8×7로 돌려 볼 수 있습니다.
 
-## Packages
+## 푸는 법
 
-Because this template uses Vite to build your code, you can add install and use npm packages. Simple open the Packager tool to search and manage your packages.
+- **단 풀기**: 층 이름을 누르면 그 단 아홉 문제를 풉니다. 틀리면 왜 틀렸는지 한 줄과 그림을 보여 주고, 그 문제는 두세 문제 뒤에 다시 나옵니다.
+- **약한 것만 모아 풀기**: 자물쇠와 커튼 창문만 모아 풉니다.
+- **전에 외운 것 다시 풀기**: 오늘 풀지 않은 켜진 창문을 오래된 것부터 열 문제 풉니다.
+- **도전 20문제**: 단을 골라 섞어 풀고 걸린 시간을 잽니다. 지난번 기록이 화면 위에서 함께 달립니다.
 
-## Learn More
+답은 화면의 숫자판으로 넣습니다. 컴퓨터에서는 숫자 키, Backspace, Enter를 써도 됩니다.
 
-Check out [the vite docs](https://vitejs.dev) to learn more about configuring a frontend application.
+## 선생님이 단을 정해서 보낼 때
+
+주소 뒤에 단을 붙이면 그 단 문제가 바로 시작됩니다. 첫 화면 아래 '선생님'에서 주소와 QR 코드를 만들 수 있습니다.
+
+- `?dan=7` 7단 문제가 바로 시작됩니다.
+- `?dan=2,5` 2단과 5단이 골라진 도전 창이 열립니다.
+- `?dan=all` 2단부터 9단까지 모두 골라진 도전 창이 열립니다.
+
+## 기록
+
+기록은 그 기기의 브라우저에만 저장하고 서버로 보내지 않습니다. 한 태블릿을 여러 반이 함께 쓰면 반마다 다른 색 집을 고르면 됩니다.
+
+## 파일
+
+- `index.html`, `style.css`
+- `js/core.js` 문제 순서, 창문 상태, 틀린 이유, 도전 기록
+- `js/art.js` 동물과 꾸밈 그림(SVG)
+- `js/app.js` 화면
+- `js/qr.js` QR 코드(MIT, `js/LICENSE-qr.txt`)
+- `fonts/` Bagel Fat One과 Jua에서 쓰는 글자만 담은 파일(OFL, `fonts/LICENSE.txt`)
+- `step1.html`, `step2.html` 예전 주소로 들어온 사람을 첫 화면으로 보냅니다.
+
+시험: `node test/core.test.js`
